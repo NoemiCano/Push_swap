@@ -6,7 +6,7 @@
 /*   By: ncano-co <ncano-co@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:57:46 by frfaria           #+#    #+#             */
-/*   Updated: 2026/11/28 18:17:24 by frfaria          ###   ########.fr       */
+/*   Updated: 2026/11/28 18:22:43 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,20 +18,20 @@
 # include <limits.h>
 # include <stdio.h>
 
-typedef struct s_node //nodo para cada valor
+typedef struct s_node
 {
-	int				value;	//valor de la posicion del stack
-	int				index;	//Para asignales posiciones de ordenación del stack	
-	struct s_node	*next;	//proxima posicion del stack
-	struct s_node	*prev;	//posicion previa del stack
+	int				value;
+	int				index;
+	struct s_node	*next;
+	struct s_node	*prev;
 }	t_node;
 
-typedef struct s_stack //lista para cada stack
+typedef struct s_stack
 {
-	t_node	*head;		//apunta al primer elemento del stack
-	int		size;		//tamaño del stack
+	t_node	*head;
+	int		size;
 }	t_stack;
-typedef struct s_cost //para calcular el coste en operaciones para mover nodos entre stacks (algoritmo simple)
+typedef struct s_cost
 {
 	int		a;
 	int		b;
@@ -68,10 +68,19 @@ typedef struct s_ops
 	int	total;
 }	t_ops;
 
-//Stack manipulation functions
-void	ft_stack_add_front(t_stack *stack, t_node *new);
-void	ft_stack_add_back(t_stack *stack, t_node *new);
-t_node	*ft_detach_stack_head(t_stack *stack);
+//Simple sort
+void	ft_simple_sort(t_stack *a, t_stack *b, t_ops *ops);
+void	ft_sort3(t_stack *a, t_ops *ops);
+t_cost	ft_find_cheapest(t_stack *a, t_stack *b);
+
+//Algoritm adaptive
+void	adaptive(t_stack *a, t_stack *b, t_ops *op, double disorder_index);
+
+// Main
+int		main(int argc, char *argv[]);
+
+//complex sort
+void	ft_complex_sort(t_stack *a, t_stack *b, t_ops *ops);
 
 //Operators
 void	pa(t_stack *a, t_stack *b, t_ops *ops);
@@ -86,24 +95,17 @@ void	rra(t_stack *a, t_ops *ops);
 void	rrb(t_stack *b, t_ops *ops);
 void	rrr(t_stack *a, t_stack *b, t_ops *ops);
 
-//Simple sort
-void	ft_simple_sort(t_stack *a, t_stack *b, t_ops *ops);
-void	ft_sort3(t_stack *a, t_ops *ops);
-t_cost	ft_find_cheapest(t_stack *a, t_stack *b);
+//Stack manipulation functions
+void	ft_stack_add_front(t_stack *stack, t_node *new);
+void	ft_stack_add_back(t_stack *stack, t_node *new);
+t_node	*ft_detach_stack_head(t_stack *stack);
 
-//complex sort
-void	ft_complex_sort(t_stack *a, t_stack *b, t_ops *ops);
-
-//TBD
-void	ft_assign_index(t_stack *a);
-
-// Funciones
-int		main(int argc, char *argv[]);
+// Utils
 double	compute_disorder(t_stack *stack);
 void	dynamic_chunk(t_stack *a, t_stack *b, t_ops *op);
 int		parse_input(int argc, char **argv, t_stack *stack, int index);
 void	free_stack(t_stack *stack);
 void	write_error(void);
-void	adaptive(t_stack *a, t_stack *b, t_ops *op, double disorder_index);
+void	ft_assign_index(t_stack *a);
 
 #endif
