@@ -6,7 +6,7 @@
 /*   By: ncano-co <ncano-co@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:57:46 by frfaria           #+#    #+#             */
-/*   Updated: 2026/11/28 18:12:11 by frfaria          ###   ########.fr       */
+/*   Updated: 2026/11/28 18:17:24 by frfaria          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,11 @@
 # define FT_PUSH_SWAP_H
 
 # include "libft/libft.h"
-# include <stddef.h> // Es para incluir NULL y size_t
-#include <limits.h> // Es para los INT_MIN y INT_MAX - comprobar que se pueden usar
-#include <stdio.h>
-	
-typedef struct s_node	//nodo para cada valor
+# include <stddef.h>
+# include <limits.h>
+# include <stdio.h>
+
+typedef struct s_node //nodo para cada valor
 {
 	int				value;	//valor de la posicion del stack
 	int				index;	//Para asignales posiciones de ordenación del stack	
@@ -38,7 +38,7 @@ typedef struct s_cost //para calcular el coste en operaciones para mover nodos e
 	size_t	total;
 }	t_cost;
 
-typedef enum	e_strategy
+typedef enum e_strategy
 {
 	SIMPLE,
 	MEDIUM,
@@ -67,7 +67,6 @@ typedef struct s_ops
 	int	rrr;
 	int	total;
 }	t_ops;
-
 
 //Stack manipulation functions
 void	ft_stack_add_front(t_stack *stack, t_node *new);
