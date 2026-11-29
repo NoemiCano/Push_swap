@@ -6,27 +6,51 @@
 /*   By: ncano-co <ncano-co@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:16:32 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/11/28 19:28:58 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/11/29 19:16:59 by frfaria          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "ft_push_swap.h"
 
+void	print_disorder(double disorder)
+{
+	int	percentage;
+	int	decimals;
+
+	percentage = (int)(disorder * 10000);
+	decimals = percentage % 100;
+	ft_dprintf(2, "[bench] disorder:  %d.", percentage / 100);
+	if (decimals < 10)
+		ft_dprintf(2, "0%d%%\n", decimals);
+	else
+		ft_dprintf(2, "%d%%\n", decimals);
+}
+
 // No se como recibir el contador de cuantos sa sb... hacen
 static void call_benchmark(t_flag *flag, t_ops *op, double disorder_index)
 {
-	ft_printf("disorder: %d%%", disorder_index);
+	print_disorder(disorder_index);
+	ft_dprintf(2, "[bench] strategy:  ");
 	if (flag->strategy == ADAPTIVE)
-		ft_printf("Adaptive / O(n√n)");
+	{
+		if (disorder_index < 0.2)
+			ft_dprintf(2, "Adaptive / O(n^2)\n");
+		else if (disorder_index >= 0.5)
+			ft_dprintf(2, "Adaptive / O(n log n)\n");
+		else
+			ft_dprintf(2, "Adaptive / O(n√n)\n");
+	}
 	else if (flag->strategy == COMPLEX)
-		ft_printf("Complex / O(n log n)");
+		ft_dprintf(2, "Complex / O(n log n)\n");
 	else if (flag->strategy == MEDIUM)
-		ft_printf("Medium / O(n√n)");
+		ft_dprintf(2, "Medium / O(n√n)\n");
 	else if (flag->strategy == SIMPLE)
-		ft_printf("Simple / O(n^2)");
-	ft_printf("total_ops: %i", op->total);
-	ft_printf("sa: %i sb: %i ss: %i pa: %i pb: %i", op->sa, op->sb, op->ss, op->pa, op->pb);
-	ft_printf("ra: %i rb: %i rr: %i rra: %i rrb: %i rrr: %i", op->ra, op->rb, op->rr, op->rra, op->rrb, op->rrr);
+		ft_dprintf(2, "Simple / O(n^2)\n");
+	ft_dprintf(2, "[bench] total_ops:  %i\n", op->total);
+	ft_dprintf(2, "[bench] sa:  %i  sb:  %i", op->sa, op->sb);
+	ft_dprintf(2, "  ss:  %i  pa:  %i  pb:  %i\n", op->ss, op->pa, op->pb);
+	ft_dprintf(2, "[bench] ra:  %i  rb:  %i  rr:  %i  ", op->ra, op->rb, op->rr);
+	ft_dprintf(2, "rra:  %i  rrb:  %i  rrr:  %i\n", op->rra, op->rrb, op->rrr);
 }
 
 // Llamar al algoritmo correspondiente
@@ -35,13 +59,13 @@ static void call_algorithm(t_stack *a, t_stack *b, t_flag *flag, double disorder
 	t_ops op;
 
 	op = (t_ops){0};
-	if (flag->strategy == SIMPLE)
+	if (flag->strategy == SIMPLE && disorder_index)
 		ft_simple_sort(a, b, &op);
-	else if (flag->strategy == MEDIUM)
+	else if (flag->strategy == MEDIUM && disorder_index)
 		dynamic_chunk(a, b, &op);
-	else if (flag->strategy == COMPLEX)
+	else if (flag->strategy == COMPLEX && disorder_index)
 		ft_complex_sort(a, b, &op);
-	else if (flag->strategy == ADAPTIVE)
+	else if (flag->strategy == ADAPTIVE && disorder_index)
 		adaptive(a, b, &op, disorder_index);
 	if (flag->bench == 1)
 		call_benchmark(flag, &op, disorder_index);
@@ -59,7 +83,7 @@ static int check_flags(int argc, char **argv, t_flag *flag, int *start_index)
 	{
 		if (ft_strncmp(argv[i], "--bench", 8) == 0)
 			flag->bench = 1;
-		if ((ft_strncmp(argv[i], "--simple", 9) == 00) && number_strat == 0)
+		else if ((ft_strncmp(argv[i], "--simple", 9) == 00) && number_strat == 0)
 		{
 			flag->strategy = SIMPLE;
 			number_strat = 1;
