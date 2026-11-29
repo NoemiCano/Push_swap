@@ -6,7 +6,7 @@
 /*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:17:03 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/11/29 20:31:23 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:33:09 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ void	free_stack(t_stack *stack)
 	}
 }
 
-double compute_disorder(t_stack *stack)
+double	compute_disorder(t_stack *stack)
 {
 	t_node	*current;
 	t_node	*runner;

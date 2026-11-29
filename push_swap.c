@@ -6,7 +6,7 @@
 /*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:16:32 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/11/29 20:30:08 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:39:13 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	print_disorder(double disorder)
 		ft_dprintf(2, "%d%%\n", decimals);
 }
 
-static void call_benchmark(t_flag *flag, t_ops *op, double disorder_index)
+static void	call_benchmark(t_flag *flag, t_ops *op, double disorder_index)
 {
 	print_disorder(disorder_index);
 	ft_dprintf(2, "[bench] strategy:  ");
@@ -52,21 +52,21 @@ static void call_benchmark(t_flag *flag, t_ops *op, double disorder_index)
 	ft_dprintf(2, " rra:  %i  rrb:  %i  rrr:  %i\n", op->rra, op->rrb, op->rrr);
 }
 
-static void call_algorithm(t_stack *a, t_stack *b, t_flag *flag, double disorder_index)
+static void	call_algorithm(t_stack *a, t_stack *b, t_flag *flag, double disorder)
 {
-	t_ops op;
+	t_ops	op;
 
 	op = (t_ops){0};
-	if (flag->strategy == SIMPLE && disorder_index)
+	if (flag->strategy == SIMPLE && disorder)
 		ft_simple_sort(a, b, &op);
-	else if (flag->strategy == MEDIUM && disorder_index)
+	else if (flag->strategy == MEDIUM && disorder)
 		dynamic_chunk(a, b, &op);
-	else if (flag->strategy == COMPLEX && disorder_index)
+	else if (flag->strategy == COMPLEX && disorder)
 		ft_complex_sort(a, b, &op);
-	else if (flag->strategy == ADAPTIVE && disorder_index)
-		adaptive(a, b, &op, disorder_index);
+	else if (flag->strategy == ADAPTIVE && disorder)
+		adaptive(a, b, &op, disorder);
 	if (flag->bench == 1)
-		call_benchmark(flag, &op, disorder_index);
+		call_benchmark(flag, &op, disorder);
 }
 
 static int	check_flags(int argc, char **argv, t_flag *flag, int *start_index)
