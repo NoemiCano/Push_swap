@@ -12,7 +12,7 @@
 
 #include "ft_push_swap.h"
 
-void adaptive(t_stack *a, t_stack *b, t_ops *op, double disorder_index)
+void	adaptive(t_stack *a, t_stack *b, t_ops *op, double disorder_index)
 {
 	if (disorder_index < 0.2)
 		ft_simple_sort(a, b, op);

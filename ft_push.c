@@ -12,7 +12,6 @@
 
 #include "ft_push_swap.h"
 
-//  (push a): Toma el primer elemento del stack b y lo coloca el primero en el stack a. No hace nada si b está vacío.
 void	pa(t_stack *a, t_stack *b, t_ops *ops)
 {
 	if (!a || !b || !b->head)
@@ -23,7 +22,6 @@ void	pa(t_stack *a, t_stack *b, t_ops *ops)
 	ops->total++;
 }
 
-// (push b): Toma el primer elemento del stack a y lo coloca el primero en el stack b. No hace nada si a está vacío.
 void	pb(t_stack *a, t_stack *b, t_ops *ops)
 {
 	if (!a || !b || !a->head)

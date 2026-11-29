@@ -6,7 +6,7 @@
 /*   By: frfaria <frfaria@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 00:04:09 by frfaria           #+#    #+#             */
-/*   Updated: 2026/11/26 20:24:28 by frfaria          ###   ########.fr       */
+/*   Updated: 2026/11/29 19:49:51 by frfaria          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,18 +17,18 @@ void	ft_sort3(t_stack *a, t_ops *ops)
 	t_node	*tmp;
 
 	tmp = a->head;
-	if (tmp->index < tmp->next->index && tmp->next->index < tmp->prev->index) // 0 1 2 (return)
+	if (tmp->index < tmp->next->index && tmp->next->index < tmp->prev->index)
 		return ;
-	if (tmp->index < tmp->next->index && tmp->index < tmp->prev->index) // 0 2 1 -> 2 0 1
+	if (tmp->index < tmp->next->index && tmp->index < tmp->prev->index)
 		sa(a, ops);
-	else if (tmp->index > tmp->next->index && tmp->index < tmp->prev->index) // 1 0 2 -> 0 1 2
+	else if (tmp->index > tmp->next->index && tmp->index < tmp->prev->index)
 		sa(a, ops);
 	else if (tmp->index > tmp->next->index
-		&& tmp->next->index > tmp->prev->index) // 2 1 0 -> 1 2 0
+		&& tmp->next->index > tmp->prev->index)
 		sa(a, ops);
-	if (a->head->prev->index < a->head->next->index) // 1 2 0 -> 0 1 2
+	if (a->head->prev->index < a->head->next->index)
 		rra(a, ops);
-	else if (a->head->index > a->head->next->index) // 2 0 1 -> 0 1 2
+	else if (a->head->index > a->head->next->index)
 		ra(a, ops);
 }
 
@@ -58,8 +58,8 @@ static int	find_target(t_stack *a, t_stack *b, t_node *node_b, t_cost *new)
 	target = (t_node){0, a->size + b->size, NULL, NULL};
 	while (1)
 	{
-		if (node_a->index > node_b->index && node_a->index < target.index)		//parsea y encuentra el nuevo index mas bajo que este
-			target = (t_node){new->a, node_a->index, NULL, NULL};	//por encima del nodo analizado de b
+		if (node_a->index > node_b->index && node_a->index < target.index)
+			target = (t_node){new->a, node_a->index, NULL, NULL};
 		if (small->index > node_a->index)
 			small = node_a;
 		node_a = node_a->next;
@@ -67,7 +67,7 @@ static int	find_target(t_stack *a, t_stack *b, t_node *node_b, t_cost *new)
 			break ;
 		new->a++;
 	}
-	if (target.index == a->size + b->size) //en caso de no encontrar ninguno valido (node_b es mayor que todo el stack a)
+	if (target.index == a->size + b->size)
 		return (no_target(a, new, small));
 	return (target.value);
 }
@@ -78,20 +78,20 @@ static t_cost	ft_calc_cost(t_stack *a, t_stack *b, t_cost *new)
 	t_cost	best;
 
 	tmp = (t_cost){0, 0, 0};
-	if (new->b && b->size)	//calcula el coste de rotaciones inversas de a
+	if (new->b && b->size)
 		tmp.b = new->b - b->size;
-	if (new->a && a->size)	//y de b
+	if (new->a && a->size)
 		tmp.a = new->a - a->size;
-	best = (t_cost){new->a, new->b, (size_t)new->a};	//asume que el mejor caso es ra, rb, a siendo mayor que b
-	if (new->b > new->a)	//comprueba si b es mayor que a
+	best = (t_cost){new->a, new->b, (size_t)new->a};
+	if (new->b > new->a)
 		best.total = (size_t)new->b;
-	if ((size_t)(new->a - tmp.b) < best.total)	//comprueba si ra rrb es mejor 
+	if ((size_t)(new->a - tmp.b) < best.total)
 		best = (t_cost){new->a, tmp.b, new->a - tmp.b};
-	if ((size_t)(new->b - tmp.a) < best.total)	//comprueba si rra rb es mejor
+	if ((size_t)(new->b - tmp.a) < best.total)
 		best = (t_cost){tmp.a, new->b, new->b - tmp.a};
-	if ((tmp.a <= tmp.b) && (size_t)-tmp.a < best.total)	//comprueba si rra rrb es mejor
+	if ((tmp.a <= tmp.b) && (size_t)-tmp.a < best.total)
 		best = (t_cost){tmp.a, tmp.b, -tmp.a};
-	if ((tmp.b < tmp.a) && (size_t)-tmp.b < best.total)		//de nuevo pero si b rota mas que A
+	if ((tmp.b < tmp.a) && (size_t)-tmp.b < best.total)
 		best = (t_cost){tmp.a, tmp.b, -tmp.b};
 	return (best);
 }

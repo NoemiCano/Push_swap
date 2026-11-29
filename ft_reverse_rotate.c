@@ -12,7 +12,6 @@
 
 #include "ft_push_swap.h"
 
-//  (reverse rotate a): Desplaza hacia abajo todos los elementos del stack a una posición, convirtiendo el último elemento en el primero.
 void	rra(t_stack *a, t_ops *ops)
 {
 	if (!a || a->size < 2)
@@ -23,7 +22,6 @@ void	rra(t_stack *a, t_ops *ops)
 	ops->total++;
 }
 
-// (reverse rotate b): Desplaza hacia abajo todos los elementos del stack b una posición, convirtiendo el último elemento en el primero.
 void	rrb(t_stack *b, t_ops *ops)
 {
 	if (!b || b->size < 2)
@@ -34,7 +32,6 @@ void	rrb(t_stack *b, t_ops *ops)
 	ops->total++;
 }
 
-// rra y rrb a la vez.
 void	rrr(t_stack *a, t_stack *b, t_ops *ops)
 {
 	if (!a || !b)
