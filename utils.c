@@ -6,11 +6,11 @@
 /*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:17:03 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/11/29 20:16:56 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:31:23 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-# include "ft_push_swap.h"
+#include "ft_push_swap.h"
 
 static int	count_smaller(t_node *start, int target_value)
 {
@@ -55,27 +55,27 @@ void	write_error(void)
 
 void	free_stack(t_stack *stack)
 {
-    t_node	*node;
+	t_node	*node;
 
-    if (!stack)
-        return ;
-    while (stack->head)
-    {
-        node = ft_detach_stack_head(stack);
-        free(node);
-    }
+	if (!stack)
+		return ;
+	while (stack->head)
+	{
+		node = ft_detach_stack_head(stack);
+		free(node);
+	}
 }
 
 double compute_disorder(t_stack *stack)
 {
 	t_node	*current;
 	t_node	*runner;
-	long	mistakes;
+	long	errors;
 	int		i;
 	int		j;
 
 	i = 0;
-	mistakes = 0;
+	errors = 0;
 	current = stack->head;
 	if (!stack || stack->size <= 1 || !stack->head)
 		return (0.0);
@@ -86,11 +86,11 @@ double compute_disorder(t_stack *stack)
 		while (j++ < stack->size)
 		{
 			if (current->value > runner->value)
-				mistakes++;
+				errors++;
 			runner = runner->next;
 		}
 		current = current->next;
 		i++;
 	}
-	return ((double)mistakes / (((double)stack->size * (stack->size - 1)) / 2.0));
+	return ((double)errors / (((double)stack->size * (stack->size - 1)) / 2.0));
 }

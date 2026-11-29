@@ -6,7 +6,7 @@
 /*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 16:27:36 by frfaria           #+#    #+#             */
-/*   Updated: 2026/11/29 20:14:19 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:28:14 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@ void	ft_stack_add_front(t_stack *stack, t_node *new)
 		return ;
 	if (stack->head)
 	{
-		stack->head->prev->next = 
+		stack->head->prev->next = new;
+		new->next = stack->head;
 		new->prev = stack->head->prev;
 		stack->head->prev = new;
 		stack->head = new;
