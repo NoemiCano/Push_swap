@@ -6,72 +6,68 @@
 /*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 16:27:36 by frfaria           #+#    #+#             */
-/*   Updated: 2026/11/22 18:37:30 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:14:19 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_push_swap.h"
 
-// Añade un elemento al inicio del stack. Es una lista circular
 void	ft_stack_add_front(t_stack *stack, t_node *new)
 {
 	if (!stack || !new)
 		return ;
-	if (stack->head) //para un stack con contenido
+	if (stack->head)
 	{
-		stack->head->prev->next = new;	//actualiza el next del ultimo elemento
-		new->next = stack->head;		//actualiza next del nuevo elemento al que era primero
-		new->prev = stack->head->prev;	//actualiza prev del nuevo elemento al ultimo
-		stack->head->prev = new;		//actualiza al ultimo elemento para que apunte al nuevo con prev
-		stack->head = new;				//asigna nueva cabeza del stack
-	}
-	else	//stack sin contenido
-	{
-		new->next = new;	//se apunta a si mismo en next y prev para crear la lista circular
-		new->prev = new;	//asi si se añaden nuevos elementos pueden trabajar con los next/prev de stack->head
+		stack->head->prev->next = 
+		new->prev = stack->head->prev;
+		stack->head->prev = new;
 		stack->head = new;
 	}
-	stack->size++;					//aumenta tamaño del stack
+	else
+	{
+		new->next = new;
+		new->prev = new;
+		stack->head = new;
+	}
+	stack->size++;
 }
 
-// Añade un elemento al final del stack. Es una lista circular
 void	ft_stack_add_back(t_stack *stack, t_node *new)
 {
 	if (!stack || !new)
 		return ;
-	if (stack->head) //para un stack con contenido
+	if (stack->head)
 	{
-		new->next = stack->head;		//actualiza next del nuevo elemento al primero
-		new->prev = stack->head->prev;	//actualiza prev del nuevo elemento al antiguo ultimo
-		stack->head->prev->next = new;	//actualiza el next del ultimo elemento
-		stack->head->prev = new;		//actualiza el prev del primer elemento al ultimo
+		new->next = stack->head;
+		new->prev = stack->head->prev;
+		stack->head->prev->next = new;
+		stack->head->prev = new;
 	}
-	else	//stack sin contenido
+	else
 	{
-		new->next = new;	//se apunta a si mismo en next y prev para crear la lista circular
-		new->prev = new;	//asi si se añaden nuevos elementos pueden trabajar con los next/prev de stack->head
+		new->next = new;
+		new->prev = new;
 		stack->head = new;
 	}
-	stack->size++;					//aumenta tamaño del stack
+	stack->size++;
 }
 
-// Extrae el primer nodo del stack para que lo utilices en otro stack y, coloca el 2º elemento como head, reenganchando el resto de elementos. Es una lista circular.
-t_node	*ft_detach_stack_head(t_stack *stack) //devuelve la cabeza del stack y conecta el 2o elemento (y lo coloca como head) con el ultimo
+t_node	*ft_detach_stack_head(t_stack *stack)
 {
 	t_node	*tmp;
 
-	if (!stack || !stack->size) //verifica que sea un stack valido y que tenga contenidos
+	if (!stack || !stack->size)
 		return (NULL);
-	tmp = stack->head;			//guarda el head original
-	if (stack->size == 1)		//en caso de un stack con un solo elemento, se vacia dejando head como NULL
+	tmp = stack->head;
+	if (stack->size == 1)
 	{
 		stack->head = NULL;
 		stack->size--;
 		return (tmp);
 	}
-	stack->head->next->prev = stack->head->prev;	//asigna el ultimo elemento a prev del 2o elemento
-	stack->head = stack->head->next;				//coloca el 2o elemento como head
-	stack->head->prev->next = stack->head;			//asigna la nueva cabeza al ultimo elemento
-	stack->size--;									//reduce el tamaño del stack
-	return (tmp);									//retorna el viejo head
+	stack->head->next->prev = stack->head->prev;
+	stack->head = stack->head->next;
+	stack->head->prev->next = stack->head;
+	stack->size--;
+	return (tmp);
 }

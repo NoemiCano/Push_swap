@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   adaptive.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ncano-co <ncano-co@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:38:51 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/11/28 19:29:36 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:26:22 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_push_swap.h"
 
-void adaptive(t_stack *a, t_stack *b, t_ops *op, double disorder_index)
+void	adaptive(t_stack *a, t_stack *b, t_ops *op, double disorder_index)
 {
 	if (disorder_index < 0.2)
 		ft_simple_sort(a, b, op);

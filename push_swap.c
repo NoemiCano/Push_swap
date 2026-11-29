@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ncano-co <ncano-co@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:16:32 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/11/29 19:16:59 by frfaria          ###   ########.fr       */
+/*   Updated: 2026/11/29 20:15:55 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@ void	print_disorder(double disorder)
 		ft_dprintf(2, "%d%%\n", decimals);
 }
 
-// No se como recibir el contador de cuantos sa sb... hacen
 static void call_benchmark(t_flag *flag, t_ops *op, double disorder_index)
 {
 	print_disorder(disorder_index);
@@ -53,7 +52,6 @@ static void call_benchmark(t_flag *flag, t_ops *op, double disorder_index)
 	ft_dprintf(2, "rra:  %i  rrb:  %i  rrr:  %i\n", op->rra, op->rrb, op->rrr);
 }
 
-// Llamar al algoritmo correspondiente
 static void call_algorithm(t_stack *a, t_stack *b, t_flag *flag, double disorder_index)
 {
 	t_ops op;
@@ -123,17 +121,17 @@ int main(int argc, char *argv[])
 	b = (t_stack){NULL, 0};
 	if (argc == 1)
 		return (0);
-	if (!check_flags(argc, argv, &flag, &i)) 	// Revisar flags
+	if (!check_flags(argc, argv, &flag, &i))
 		return (write_error(), 1);
-	if (!parse_input(argc, argv, &a, i)) // Parseo del stack y rellenaro
+	if (!parse_input(argc, argv, &a, i))
 	{
 		free_stack(&a);
 		write_error();
 		return (1);
 	}
-	ft_assign_index(&a);	// Asignar un índice a las posiciones
-	disorder_index = compute_disorder(&a);	// Asignar el índice de deshorden
-	call_algorithm(&a, &b, &flag, disorder_index); // Llamar al algoritmo correspondiente // Ejecutar el benchark si corresponde
-	free_stack(&a); // Liberar los stacks
+	ft_assign_index(&a);
+	disorder_index = compute_disorder(&a);
+	call_algorithm(&a, &b, &flag, disorder_index);
+	free_stack(&a);
 	free_stack(&b);
 }

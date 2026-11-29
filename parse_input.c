@@ -3,16 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   parse_input.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ncano-co <ncano-co@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 12:44:09 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/11/28 16:12:43 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:15:24 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "ft_push_swap.h"
 
-// Mira si el token empieza por + o - y avanza la posición de lectura.
 static int	get_sign(const char *token, int *i)
 {
     int	sign;
@@ -27,7 +26,6 @@ static int	get_sign(const char *token, int *i)
     return (sign);
 }
 
-// Valida el token y lo convierte. Comprueba que haya dígitos, que no haya caracteres sobrantes ("12x") y que el valor quepa en un int.
 static int	token_to_int(const char *token, int *result)
 {
     int			i;
@@ -61,7 +59,6 @@ static int	token_to_int(const char *token, int *result)
     return (1);
 }
 
-// Recorre los nodos ya añadidos y comprueba si el valor está repetido.
 static int	has_duplicate(t_stack *stack, int value)
 {
     t_node	*current;
@@ -79,7 +76,6 @@ static int	has_duplicate(t_stack *stack, int value)
     return (0);
 }
 
-// Coordina las operaciones para un token: convertirlo, rechazar duplicados, reservar el nodo y añadirlo al stack.
 static int	add_token(t_stack *stack, char *token)
 {
     t_node	*node;
@@ -95,7 +91,6 @@ static int	add_token(t_stack *stack, char *token)
     return (1);
 }
 
-// Recorre los argumentos recibidos y usa ft_split en cada uno. Así acepta tanto ./push_swap 3 2 1 como ./push_swap "3 2 1". Hay que liberar memoria despues del ft_split
 int	parse_input(int argc, char **argv, t_stack *stack, int index)
 {
     char	**words;

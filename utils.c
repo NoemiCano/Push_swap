@@ -3,16 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ncano-co <ncano-co@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:17:03 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/11/28 18:08:41 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:16:56 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "ft_push_swap.h"
 
-// Calcular cuantos valores son mas pequeños
 static int	count_smaller(t_node *start, int target_value)
 {
 	t_node	*cmp;
@@ -33,7 +32,6 @@ static int	count_smaller(t_node *start, int target_value)
 	return (smaller);
 }
 
-// Asignar un índice al stack
 void	ft_assign_index(t_stack *a)
 {
 	t_node	*current;
@@ -68,7 +66,6 @@ void	free_stack(t_stack *stack)
     }
 }
 
-// Calcula el índice de deshorden entre 0 y 1.
 double compute_disorder(t_stack *stack)
 {
 	t_node	*current;

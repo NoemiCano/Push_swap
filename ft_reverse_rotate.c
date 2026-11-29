@@ -3,16 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ft_reverse_rotate.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ncano-co <ncano-co@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 19:39:17 by frfaria           #+#    #+#             */
-/*   Updated: 2026/11/28 17:40:03 by frfaria          ###   ########.fr       */
+/*   Updated: 2026/11/29 20:12:39 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_push_swap.h"
 
-//  (reverse rotate a): Desplaza hacia abajo todos los elementos del stack a una posición, convirtiendo el último elemento en el primero.
 void	rra(t_stack *a, t_ops *ops)
 {
 	if (!a || a->size < 2)
@@ -23,7 +22,6 @@ void	rra(t_stack *a, t_ops *ops)
 	ops->total++;
 }
 
-// (reverse rotate b): Desplaza hacia abajo todos los elementos del stack b una posición, convirtiendo el último elemento en el primero.
 void	rrb(t_stack *b, t_ops *ops)
 {
 	if (!b || b->size < 2)
@@ -34,7 +32,6 @@ void	rrb(t_stack *b, t_ops *ops)
 	ops->total++;
 }
 
-// rra y rrb a la vez.
 void	rrr(t_stack *a, t_stack *b, t_ops *ops)
 {
 	if (!a || !b)
