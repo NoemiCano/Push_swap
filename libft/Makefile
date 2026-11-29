@@ -50,7 +50,15 @@ SRCS =	ft_atoi.c \
 		print_base10.c \
 		print_base16.c \
 		print_char.c \
-		print_pointer.c
+		print_pointer.c \
+		ft_dprintf.c \
+		ft_print_count.c \
+		ft_count_base.c \
+		ft_count_ubase.c \
+		ft_puthex_fd.c \
+		ft_putptr_fd.c \
+		ft_putunsnbr_fd.c \
+		ft_putupperhex_fd.c \
 
 OBJS = $(SRCS:.c=.o)
 
