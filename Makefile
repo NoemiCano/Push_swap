@@ -11,7 +11,7 @@ SRCS =	ft_push.c ft_swap.c ft_rotate.c ft_reverse_rotate.c \
 		parse_input.c utils.c \
 		push_swap.c \
 		simple.c simple_utils.c \
-		intermediate.c \
+		intermediate.c intermediate_utils.c \
 		complex.c \
 		adaptive.c
 
