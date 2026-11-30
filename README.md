@@ -208,8 +208,6 @@ The following resources were used for reference and development:
 
 - **42 Push_swap subject:** Project requirements, available operations and evaluation criteria.
 - **GNU Make documentation:** https://www.gnu.org/software/make/manual/
-- **C reference — cppreference:** https://en.cppreference.com/w/c
-- **Valgrind documentation:** https://valgrind.org/docs/manual/manual.html
 - **Radix Sort reference:** https://en.wikipedia.org/wiki/Radix_sort
 
 ### AI usage
