@@ -43,8 +43,8 @@ typedef enum e_strategy
 	SIMPLE,
 	MEDIUM,
 	COMPLEX,
-	ADAPTIVE,
-	DEFAULT
+	ADAPTIVE
+/*	DEFAULT*/
 }	t_strategy;
 
 typedef struct s_flag
