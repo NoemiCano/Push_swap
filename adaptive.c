@@ -6,7 +6,7 @@
 /*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:38:51 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/11/29 20:26:22 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:30:57 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@ void	adaptive(t_stack *a, t_stack *b, t_ops *op, double disorder_index)
 {
 	if (disorder_index < 0.2)
 		ft_simple_sort(a, b, op);
-	if (disorder_index >= 0.2 && disorder_index < 0.5)
+	else if (disorder_index >= 0.2 && disorder_index < 0.5)
 		dynamic_chunk(a, b, op);
-	if (disorder_index >= 0.5)
+	else if (disorder_index >= 0.5)
 		ft_complex_sort(a, b, op);
 }
