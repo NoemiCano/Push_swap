@@ -6,7 +6,7 @@
 /*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:16:32 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/11/29 20:39:13 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:21:55 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,21 +52,21 @@ static void	call_benchmark(t_flag *flag, t_ops *op, double disorder_index)
 	ft_dprintf(2, " rra:  %i  rrb:  %i  rrr:  %i\n", op->rra, op->rrb, op->rrr);
 }
 
-static void	call_algorithm(t_stack *a, t_stack *b, t_flag *flag, double disorder)
+static void	call_algorithm(t_stack *a, t_stack *b, t_flag *flag, double d_index)
 {
 	t_ops	op;
 
 	op = (t_ops){0};
-	if (flag->strategy == SIMPLE && disorder)
+	if (flag->strategy == SIMPLE && d_index)
 		ft_simple_sort(a, b, &op);
-	else if (flag->strategy == MEDIUM && disorder)
+	else if (flag->strategy == MEDIUM && d_index)
 		dynamic_chunk(a, b, &op);
-	else if (flag->strategy == COMPLEX && disorder)
+	else if (flag->strategy == COMPLEX && d_index)
 		ft_complex_sort(a, b, &op);
-	else if (flag->strategy == ADAPTIVE && disorder)
-		adaptive(a, b, &op, disorder);
+	else if (flag->strategy == ADAPTIVE && d_index)
+		adaptive(a, b, &op, d_index);
 	if (flag->bench == 1)
-		call_benchmark(flag, &op, disorder);
+		call_benchmark(flag, &op, d_index);
 }
 
 static int	check_flags(int argc, char **argv, t_flag *flag, int *start_index)
@@ -76,32 +76,13 @@ static int	check_flags(int argc, char **argv, t_flag *flag, int *start_index)
 
 	i = 1;
 	num_strat = 0;
-	*flag = (t_flag){ADAPTIVE, 0};
+	flag->strategy = ADAPTIVE;
+	flag->bench = 0;
 	while (i < argc && argv[i][0] == '-' && argv[i][1] == '-')
 	{
 		if (ft_strncmp(argv[i], "--bench", 8) == 0)
 			flag->bench = 1;
-		else if ((ft_strncmp(argv[i], "--simple", 9) == 0) && num_strat == 0)
-		{
-			flag->strategy = SIMPLE;
-			num_strat = 1;
-		}
-		else if ((ft_strncmp(argv[i], "--medium", 9) == 0) && num_strat == 0)
-		{
-			flag->strategy = MEDIUM;
-			num_strat = 1;
-		}
-		else if ((ft_strncmp(argv[i], "--complex", 10) == 0) && num_strat == 0)
-		{
-			flag->strategy = COMPLEX;
-			num_strat = 1;
-		}
-		else if ((ft_strncmp(argv[i], "--adaptive", 11) == 0) && num_strat == 0)
-		{
-			flag->strategy = ADAPTIVE;
-			num_strat = 1;
-		}
-		else
+		else if (!set_strategy(argv[i], flag, &num_strat))
 			return (0);
 		i++;
 	}
@@ -122,11 +103,11 @@ int	main(int argc, char *argv[])
 	if (argc == 1)
 		return (0);
 	if (!check_flags(argc, argv, &flag, &i))
-		return (write_error(), 1);
+		return (ft_putstr_fd("Error\n", 2), 1);
 	if (!parse_input(argc, argv, &a, i))
 	{
 		free_stack(&a);
-		write_error();
+		ft_putstr_fd("Error\n", 2);
 		return (1);
 	}
 	ft_assign_index(&a);

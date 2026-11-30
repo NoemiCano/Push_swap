@@ -6,7 +6,7 @@
 /*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:57:46 by frfaria           #+#    #+#             */
-/*   Updated: 2026/11/29 20:33:57 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:19:41 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,6 @@ double	compute_disorder(t_stack *stack);
 void	dynamic_chunk(t_stack *a, t_stack *b, t_ops *op);
 int		parse_input(int argc, char **argv, t_stack *stack, int index);
 void	free_stack(t_stack *stack);
-void	write_error(void);
 void	ft_assign_index(t_stack *a);
 int		ft_square(int n);
 int		rotation_distance(int size, int pos);

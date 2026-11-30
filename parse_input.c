@@ -6,52 +6,50 @@
 /*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 12:44:09 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/11/29 20:37:04 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:23:52 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-# include "ft_push_swap.h"
+#include "ft_push_swap.h"
 
-static int	get_sign(const char *token, int *i)
+static int	parse_digits(const char *token, int *i, int sign, long long *value)
 {
-	int	sign;
+	int			digit;
+	long long	limit;
 
-	sign = 1;
-	if (token[*i] == '+' || token[*i] == '-')
+	limit = INT_MAX;
+	if (sign < 0)
+		limit = -(long long)INT_MIN;
+	while (token[*i])
 	{
-		if (token[*i] == '-')
-			sign = -1;
+		if (!ft_isdigit((unsigned char)token[*i]))
+			return (0);
+		digit = token[*i] - '0';
+		if (*value > (limit - digit) / 10)
+			return (0);
+		*value = *value * 10 + digit;
 		(*i)++;
 	}
-	return (sign);
+	return (1);
 }
 
 static int	token_to_int(const char *token, int *result)
 {
 	int			i;
 	int			sign;
-	int			digit;
 	long long	value;
-	long long	limit;
 
 	i = 0;
 	value = 0;
-	sign = get_sign(token, &i);
-	if (!token[i])
-		return (0);
-	limit = INT_MAX;
-	if (sign < 0)
-		limit = -(long long)INT_MIN;
-	while (token[i])
+	sign = 1;
+	if (token[i] == '+' || token[i] == '-')
 	{
-		if (!ft_isdigit((unsigned char)token[i]))
-			return (0);
-		digit = token[i] - '0';
-		if (value > (limit - digit) / 10)
-			return (0);
-		value = value * 10 + digit;
+		if (token[i] == '-')
+			sign = -1;
 		i++;
 	}
+	if (!token[i] || !parse_digits(token, &i, sign, &value))
+		return (0);
 	if (sign < 0 && value == -(long long)INT_MIN)
 		*result = INT_MIN;
 	else
