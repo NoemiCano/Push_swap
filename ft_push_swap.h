@@ -6,7 +6,7 @@
 /*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:57:46 by frfaria           #+#    #+#             */
-/*   Updated: 2026/11/30 17:19:41 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:41:03 by ncano-co         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,5 +111,6 @@ int		rotation_distance(int size, int pos);
 int		find_closest_pos(t_stack *a, int limit);
 void	rotate_a_to_pos(t_stack *a, int pos, t_ops *op);
 int		find_max_pos(t_stack *b);
+int		set_strategy(char *arg, t_flag *flag, int *num_strat);
 
 #endif

@@ -80,7 +80,8 @@ static int	check_flags(int argc, char **argv, t_flag *flag, int *start_index)
 	flag->bench = 0;
 	while (i < argc && argv[i][0] == '-' && argv[i][1] == '-')
 	{
-		if (ft_strncmp(argv[i], "--bench", 8) == 0)
+		if (ft_strlen(argv[i]) == 7
+			&& ft_strncmp(argv[i], "--bench", 7) == 0)
 			flag->bench = 1;
 		else if (!set_strategy(argv[i], flag, &num_strat))
 			return (0);
