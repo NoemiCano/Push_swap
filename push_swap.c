@@ -6,7 +6,7 @@
 /*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:16:32 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/11/30 18:00:50 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:05:23 by frfaria          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,13 +57,13 @@ static void	call_algorithm(t_stack *a, t_stack *b, t_flag *flag, double d_index)
 	t_ops	op;
 
 	op = (t_ops){0};
-/*	if (flag->strategy == DEFAULT)
+	if (flag->strategy == DEFAULT)
 	{
 		if (a->size <= 5)
 			flag->strategy = SIMPLE;
 		else
 			flag->strategy = ADAPTIVE;
-	}*/
+	}
 	if (flag->strategy == SIMPLE && d_index)
 		ft_simple_sort(a, b, &op);
 	else if (flag->strategy == MEDIUM && d_index)
@@ -77,27 +77,6 @@ static void	call_algorithm(t_stack *a, t_stack *b, t_flag *flag, double d_index)
 }
 
 static int	check_flags(int argc, char **argv, t_flag *flag, int *start_index)
-{
-	int	i;
-	int	num_strat;
-
-	i = 1;
-	num_strat = 0;
-	flag->strategy = ADAPTIVE;
-	flag->bench = 0;
-	while (i < argc && argv[i][0] == '-' && argv[i][1] == '-')
-	{
-		if (ft_strncmp(argv[i], "--bench", 8) == 0)
-			flag->bench = 1;
-		else if (!set_strategy(argv[i], flag, &num_strat))
-			return (0);
-		i++;
-	}
-	*start_index = i;
-	return (1);
-}
-
-/*static int	check_flags(int argc, char **argv, t_flag *flag, int *start_index)
 {
 	int	i;
 
@@ -122,7 +101,7 @@ static int	check_flags(int argc, char **argv, t_flag *flag, int *start_index)
 	}
 	*start_index = i;
 	return (1);
-}*/
+}
 
 int	main(int argc, char *argv[])
 {

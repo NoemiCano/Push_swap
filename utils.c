@@ -6,7 +6,7 @@
 /*   By: ncano-co <ncano-co@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:17:03 by ncano-co          #+#    #+#             */
-/*   Updated: 2026/11/30 17:20:54 by ncano-co         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:05:08 by frfaria          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,22 +88,4 @@ double	compute_disorder(t_stack *stack)
 		i++;
 	}
 	return ((double)errors / (((double)stack->size * (stack->size - 1)) / 2.0));
-}
-
-int	set_strategy(char *arg, t_flag *flag, int *num_strat)
-{
-	if (*num_strat != 0)
-		return (0);
-	if (ft_strncmp(arg, "--simple", 9) == 0)
-		flag->strategy = SIMPLE;
-	else if (ft_strncmp(arg, "--medium", 9) == 0)
-		flag->strategy = MEDIUM;
-	else if (ft_strncmp(arg, "--complex", 10) == 0)
-		flag->strategy = COMPLEX;
-	else if (ft_strncmp(arg, "--adaptive", 11) == 0)
-		flag->strategy = ADAPTIVE;
-	else
-		return (0);
-	*num_strat = 1;
-	return (1);
 }
